@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Lucky cat with a baht coin, Apple-style: no outlines, soft gradients,
+       layered depth and one focal point. Full-bleed square; the OS applies the mask. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFDD55"/>
+      <stop offset="1" stop-color="#FFA91A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".3" cy=".18" r=".7">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".75" stop-color="#FBF8F4"/>
+      <stop offset="1" stop-color="#EDE5DB"/>
+    </linearGradient>
+    <linearGradient id="furArm" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F1EAE1"/>
+      <stop offset=".45" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F6F1EA"/>
+    </linearGradient>
+    <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF8B7A"/>
+      <stop offset="1" stop-color="#F0483C"/>
+    </linearGradient>
+    <linearGradient id="collar" gradientUnits="userSpaceOnUse" x1="0" y1="770" x2="0" y2="860">
+      <stop offset="0" stop-color="#FF5A4C"/>
+      <stop offset="1" stop-color="#D9271D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE98A"/>
+      <stop offset=".55" stop-color="#FFC21F"/>
+      <stop offset="1" stop-color="#E89A00"/>
+    </linearGradient>
+    <linearGradient id="goldIn" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFE27A"/>
+      <stop offset="1" stop-color="#F2AC0A"/>
+    </linearGradient>
+    <radialGradient id="blush" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FF8F85" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#FF8F85" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="drop" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18"/>
+      <feOffset dy="16"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".22"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="10"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".18"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#glow)"/>
+
+  <g transform="translate(500 556) scale(.97) translate(-512 -590)">
+    <!-- raised arm -->
+    <path d="M640 905 C702 760 742 600 756 470 L848 482 C840 640 800 790 722 925 Z" fill="url(#furArm)" filter="url(#drop)"/>
+
+    <!-- body -->
+    <path d="M205 1400 L220 1080 C210 840 320 770 500 770 C680 770 790 840 780 1080 L795 1400 Z" fill="url(#fur)" filter="url(#drop)"/>
+
+    <!-- ears (behind head) -->
+    <path d="M262 540 C262 450 272 360 300 318 C318 292 340 296 362 314 C400 346 432 380 452 420 Z" fill="url(#fur)"/>
+    <path d="M300 492 C302 432 310 380 326 356 C334 344 346 346 356 356 C380 378 400 400 414 424 Z" fill="url(#ear)"/>
+    <path d="M738 540 C738 450 728 360 700 318 C682 292 660 296 638 314 C600 346 568 380 548 420 Z" fill="url(#fur)"/>
+    <path d="M700 492 C698 432 690 380 674 356 C666 344 654 346 644 356 C620 378 600 400 586 424 Z" fill="url(#ear)"/>
+
+    <!-- head -->
+    <ellipse cx="500" cy="595" rx="290" ry="228" fill="url(#fur)" filter="url(#drop)"/>
+
+    <!-- face -->
+    <ellipse cx="352" cy="668" rx="62" ry="38" fill="url(#blush)"/>
+    <ellipse cx="648" cy="668" rx="62" ry="38" fill="url(#blush)"/>
+    <g fill="none" stroke="#3B2F2A" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M350 598 Q395 548 440 598" stroke-width="22"/>
+      <path d="M560 598 Q605 548 650 598" stroke-width="22"/>
+      <path d="M466 672 Q483 694 500 674 Q517 694 534 672" stroke-width="12"/>
+    </g>
+    <path d="M482 640 Q500 632 518 640 Q512 660 500 664 Q488 660 482 640 Z" fill="#F0574B"/>
+
+    <!-- collar and bell -->
+    <path d="M318 786 Q500 880 682 786" fill="none" stroke="url(#collar)" stroke-width="40" stroke-linecap="round" filter="url(#soft)"/>
+    <g filter="url(#soft)">
+      <circle cx="500" cy="866" r="44" fill="url(#gold)"/>
+      <path d="M462 858 Q500 870 538 858" fill="none" stroke="#B87700" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="500" cy="882" r="7" fill="#B87700"/>
+      <ellipse cx="486" cy="842" rx="14" ry="8" fill="#fff" opacity=".7"/>
+    </g>
+
+    <!-- coin -->
+    <g filter="url(#drop)">
+      <circle cx="800" cy="300" r="138" fill="url(#gold)"/>
+      <circle cx="800" cy="300" r="106" fill="url(#goldIn)"/>
+      <text x="800" y="356" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="160" font-weight="700" text-anchor="middle" fill="#A86A00">฿</text>
+      <text x="800" y="350" font-family="Leelawadee UI, Tahoma, sans-serif" font-size="160" font-weight="700" text-anchor="middle" fill="#FFF3C4" opacity=".35">฿</text>
+      <path d="M700 230 A120 120 0 0 1 820 176" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="14" stroke-linecap="round"/>
+    </g>
+
+    <!-- paw over the coin's lower edge -->
+    <g filter="url(#soft)">
+      <ellipse cx="800" cy="448" rx="86" ry="76" fill="url(#fur)"/>
+      <path d="M770 418 v26 M800 410 v30 M830 418 v26" stroke="#E6DCD0" stroke-width="10" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>
