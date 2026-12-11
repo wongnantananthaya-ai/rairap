@@ -1,6 +1,6 @@
 // Offline support: app files are cached on install; the page is served
 // network-first so updates arrive when online, falling back to cache offline.
-const CACHE = 'rairap-v11';
+const CACHE = 'rairap-v12';
 const CORE = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png?v=3', 'icons/icon-512.png?v=3', 'icons/apple-touch-icon.png?v=3'];
 

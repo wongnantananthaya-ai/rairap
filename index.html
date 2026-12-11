@@ -215,9 +215,9 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .sug .ic,.recb .ic{width:26px;height:26px;border-radius:7px}.sug .ic svg,.recb .ic svg{width:15px;height:15px}
 .sug span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sug small{color:var(--ink2);font-size:13px;margin-left:6px}
 .form .sug+label::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
-.form .switch{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;padding:0;cursor:pointer;transition:background .2s;margin:0}
-.form .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
-.form .switch:checked{background:#34C759}.form .switch:checked::after{transform:translateX(20px)}
+.form .switch,.tf .switch{appearance:none;-webkit-appearance:none;flex:none;width:51px;height:31px;border-radius:16px;background:var(--fill);position:relative;padding:0;cursor:pointer;transition:background .2s;margin:0}
+.form .switch::after,.tf .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .25s}
+.form .switch:checked,.tf .switch:checked{background:#34C759}.form .switch:checked::after,.tf .switch:checked::after{transform:translateX(20px)}
 .form .tg span{width:auto;flex:1}
 .acts{display:grid;gap:6px;margin-top:20px}
 .pbtn{background:var(--tint);color:#fff;border-radius:12px;min-height:50px;font-size:17px;font-weight:600}
@@ -236,7 +236,7 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 /* calendar */
 .vt{margin-top:12px}
 /* accounts: bank balances and credit cards, entered by hand */
-.tabbar{grid-template-columns:repeat(4,minmax(0,140px))}
+.tabbar{grid-template-columns:repeat(5,minmax(0,112px))}
 .ahero{padding:20px}
 .ahero .bal{margin-bottom:12px}
 .ahero p{margin:10px 0 0;font-size:13px;color:var(--ink2)}
@@ -282,6 +282,33 @@ body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 .dg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px 16px;border-bottom:.5px solid var(--sep)}
 .dg div{display:flex;flex-direction:column;gap:1px}
 .dg span{font-size:12px;color:var(--ink2)}.dg b{font-size:17px;font-weight:600}
+/* tax tab */
+.tf{background:var(--card);border-radius:12px;overflow:hidden}
+.tf .r{display:flex;align-items:center;gap:12px;padding:8px 16px;min-height:56px;position:relative}
+.tf .r+.r::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.tf .t{flex:1;display:flex;flex-direction:column;gap:1px}
+.tf .t b{font-weight:400;font-size:16px;line-height:1.3}
+.tf .t small{font-size:12px;color:var(--ink2);line-height:1.35}
+.tf .t .used{color:#C93400;font-weight:500}
+.tf input:not(.switch){width:42%;max-width:150px;flex:none;text-align:right;font:inherit;font-size:17px;border:0;background:none;color:var(--ink);font-variant-numeric:tabular-nums;padding:8px 0}
+.tf input:focus{outline:none}
+.tf input::placeholder{color:var(--ink3)}
+.tf .fix{font-size:17px;font-variant-numeric:tabular-nums;color:var(--ink2)}
+.stp{display:flex;align-items:center;gap:4px;flex:none}
+.stp button{width:36px;height:36px;border-radius:18px;background:var(--fill);color:var(--tint);font-size:20px;font-weight:600}
+.stp button:disabled{color:var(--ink3)}
+.stp output{min-width:28px;text-align:center;font-size:17px;font-variant-numeric:tabular-nums}
+.tres{display:inline-block;margin-top:12px;padding:6px 12px;border-radius:14px;font-weight:600;font-size:15px;background:var(--fill)}
+.tres.in{color:var(--green)}.tres.out{color:var(--red)}
+.tsub{margin:0;font-size:13px;color:var(--ink2)}
+.ttip{font-size:13px;color:var(--ink2);margin:8px 16px 0}
+.tfill{color:var(--tint);font-size:15px;min-height:44px;padding:0 16px;width:100%;text-align:left;border-top:.5px solid var(--sep)}
+.brr{display:grid;grid-template-columns:1fr 44px 100px;gap:8px;padding:0 16px;min-height:44px;align-items:center;font-size:14px;position:relative;font-variant-numeric:tabular-nums}
+.brr+.brr::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.brr>:nth-child(n+2){text-align:right}
+.brr.h{min-height:34px;color:var(--ink2);font-size:12px}
+.brr.on{font-weight:600;background:light-dark(rgba(0,122,255,.08),rgba(10,132,255,.2))}
+.brr.dim{color:var(--ink3)}
 /* passcode lock */
 .lock{position:fixed;inset:0;z-index:2000;background:var(--bg);display:none;align-items:center;justify-content:center;padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom)}
 .lock.on{display:flex}
@@ -389,6 +416,16 @@ html,body{overflow:hidden}
 <p class="hint" id="aHint"></p>
 </div>
 
+<div id="tView" hidden>
+<section class="card ahero" id="tHero" aria-live="polite"></section>
+<p class="ttip" id="tTip"></p>
+<div id="tForm"></div>
+<div class="sh"><span>ภาษีแต่ละขั้น</span></div>
+<section class="card" id="tBr" style="margin-top:0"></section>
+<p class="hint">ตัวเลขนี้เป็นการประมาณสำหรับเงินได้จากเงินเดือน เพดานลดหย่อนบางรายการเปลี่ยนทุกปี ตรวจสอบกับกรมสรรพากร (rd.go.th) ก่อนยื่นแบบ</p>
+<div class="tools"><button id="tReset">ล้างข้อมูลภาษีปีนี้</button></div>
+</div>
+
 <div id="sView" hidden>
 <div class="sh"><span>งบประมาณรายจ่าย</span><button id="editBudget">แก้ไข</button></div>
 <section class="card budget" id="budget"></section>
@@ -418,6 +455,7 @@ html,body{overflow:hidden}
 <button data-v="a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg><span>บัญชี</span></button>
 <button data-v="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg><span>สรุป</span></button>
 <button data-v="y"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-5M12 16V6M17 16V9"/></svg><span>รายปี</span></button>
+<button data-v="t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9.5 17l6-7M10 10.5h.01M15 16.5h.01"/></svg><span>ภาษี</span></button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
@@ -552,11 +590,12 @@ const bank=k=>BMAP[k]||BMAP.other;
 const cleanAcc=a=>Array.isArray(a)?a.filter(x=>x&&typeof x.id==='string'&&(x.kind==='bank'||x.kind==='card')&&typeof x.amt==='number'&&isFinite(x.amt)&&x.amt>=0)
   .map(x=>({id:x.id.slice(0,40),kind:x.kind,bank:BMAP[x.bank]?x.bank:'other',name:String(x.name||'').slice(0,30),no:String(x.no||'').replace(/\D/g,'').slice(-4),amt:x.amt,
     limit:typeof x.limit==='number'&&x.limit>0?x.limit:0,due:Math.min(31,Math.max(0,parseInt(x.due)||0)),upd:/^\d{4}-\d{2}-\d{2}$/.test(x.upd)?x.upd:''})):[];
-let acc=[];
-try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){tx=s.tx||[];budget=s.budget||0;cats=cleanCats(s.cats)||cats;rec=cleanRec(s.rec);acc=cleanAcc(s.acc)}}catch(e){}
+let acc=[],tax={};
+const cleanTax=o=>{const r={};if(o&&typeof o==='object')for(const y of Object.keys(o)){if(!/^\d{4}$/.test(y)||!o[y]||typeof o[y]!=='object')continue;const d={};for(const [k,v] of Object.entries(o[y]))if(/^[a-z0-9]{1,6}$/.test(k)&&typeof v==='number'&&isFinite(v)&&v>=0)d[k]=v;r[y]=d}return r};
+try{const s=JSON.parse(localStorage.getItem(LS)||'null');if(s){tx=s.tx||[];budget=s.budget||0;cats=cleanCats(s.cats)||cats;rec=cleanRec(s.rec);acc=cleanAcc(s.acc);tax=cleanTax(s.tax)}}catch(e){}
 try{lastCat=JSON.parse(localStorage.getItem('budget.lastCat')||'{}')||{};recSkip=JSON.parse(localStorage.getItem('budget.recSkip')||'{}')||{}}catch(e){}
 reindex();
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({tx,budget,cats,rec,acc}))}catch(e){}};
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({tx,budget,cats,rec,acc,tax}))}catch(e){}};
 const saveKV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 
 /* cloud sync (private per person) */
@@ -570,7 +609,7 @@ const monthTx=(y,m)=>{const k=mkey(y,m);return tx.filter(t=>t.date.slice(0,7)===
 const sums=a=>a.reduce((s,t)=>{s[t.type]+=t.amt;return s},{in:0,out:0});
 
 let mode='l',ysel=null,selDay=null,lv='list';
-try{const v=localStorage.getItem('budget.mode');if(v==='y'||v==='s'||v==='a')mode=v;if(v==='c'||localStorage.getItem('budget.lview')==='cal')lv='cal'}catch(e){}
+try{const v=localStorage.getItem('budget.mode');if(v==='y'||v==='s'||v==='a'||v==='t')mode=v;if(v==='c'||localStorage.getItem('budget.lview')==='cal')lv='cal'}catch(e){}
 const sgn=n=>(n<0?'−':'')+fmt(n);
 /* % change vs previous period; for expense a rise is bad (red), for income a rise is good (green) */
 const chg=(now,prev,upGood)=>{
@@ -676,6 +715,87 @@ function renderCal(y,m,a){
     :'<div class="empty" style="padding:24px">ไม่มีรายการในวันนี้<br><button data-add>เพิ่มรายการของวันนี้</button></div>';
   $('#foot').textContent=a.length?'แตะวันที่ในปฏิทินเพื่อดูรายการของวันนั้น':'';
 }
+/* tax tab: Thai personal income tax on employment income (40(1)-(2)), progressive rates */
+const TAXB=[[150000,0],[300000,.05],[500000,.1],[750000,.15],[1000000,.2],[2000000,.25],[5000000,.3],[Infinity,.35]];
+function taxCalc(d){
+  const n=k=>Math.max(0,+d[k]||0),inc=n('sal')+n('bon'),c={};
+  const exp=Math.min(inc*.5,100000);
+  const fam=60000+(d.sp?60000:0)+n('k1')*30000+n('k2')*60000+n('par')*30000+n('dis')*60000;
+  c.ss=Math.min(n('ss'),10500);
+  c.life=Math.min(n('life'),100000);c.hl=Math.min(n('hl'),25000);const lh=Math.min(c.life+c.hl,100000);
+  c.phl=Math.min(n('phl'),15000);
+  c.pvd=Math.min(n('pvd'),inc*.15);c.rmf=Math.min(n('rmf'),inc*.3);c.pen=Math.min(n('pen'),inc*.15,200000);c.nsf=Math.min(n('nsf'),30000);
+  const ret=Math.min(c.pvd+c.rmf+c.pen+c.nsf,500000);
+  c.esg=Math.min(n('esg'),inc*.3,300000);
+  c.home=Math.min(n('home'),100000);c.er=Math.min(n('er'),50000);
+  const before=exp+fam+c.ss+lh+c.phl+ret+c.esg+c.home+c.er,base=Math.max(0,inc-before);
+  c.done=Math.min(n('done')*2,base*.1);const b2=base-c.done;c.dong=Math.min(n('dong'),b2*.1);
+  const net=Math.max(0,b2-c.dong);
+  let tx=0,prev=0,top=0;const rows=[];
+  for(const [lim,r] of TAXB){const part=Math.max(0,Math.min(net,lim)-prev);rows.push({from:prev,to:lim,r,part,t:part*r});tx+=part*r;if(part>0)top=r;prev=lim}
+  return{inc,exp,fam,ded:fam+c.ss+lh+c.phl+ret+c.esg+c.home+c.er+c.done+c.dong,lh,ret,c,net,tax:Math.round(tx*100)/100,rows,top,wht:n('wht'),n}
+}
+const tyKey=()=>String(cur.y),tData=()=>tax[tyKey()]||(tax[tyKey()]={});
+const tIn=(k,l,h)=>'<label class="r"><span class="t"><b>'+l+'</b>'+(h?'<small>'+h+'</small>':'')+'<small class="used" data-u="'+k+'"></small></span><input data-t="'+k+'" inputmode="decimal" placeholder="0" autocomplete="off" aria-label="'+l+'"></label>';
+const tCnt=(k,l,h,max)=>'<div class="r"><span class="t"><b>'+l+'</b><small>'+h+'</small></span><div class="stp"><button type="button" data-s="'+k+'" data-d="-1" aria-label="ลด '+l+'">−</button><output data-o="'+k+'" aria-label="'+l+'">0</output><button type="button" data-s="'+k+'" data-d="1" data-max="'+max+'" aria-label="เพิ่ม '+l+'">+</button></div></div>';
+const tSw=(k,l,h)=>'<label class="r"><span class="t"><b>'+l+'</b><small>'+h+'</small></span><input type="checkbox" class="switch" role="switch" data-t="'+k+'" aria-label="'+l+'"></label>';
+const tGrp=(title,body,foot)=>'<div class="sh"><span>'+title+'</span></div><section class="tf">'+body+'</section>'+(foot?'<p class="hint">'+foot+'</p>':'');
+function renderTax(){
+  const y=cur.y;$('#mname').innerHTML='ปีภาษี '+(y+543)+'<small>ม.ค. – ธ.ค. '+(y+543)+'</small>';
+  {
+    const appInc=yearTx(y).filter(t=>t.type==='in'&&(t.cat==='salary'||t.cat==='bonus')).reduce((s,t)=>s+t.amt,0);
+    $('#tForm').innerHTML=
+      tGrp('เงินได้ทั้งปี',tIn('sal','เงินเดือนทั้งปี','รวมทุกเดือนก่อนหักภาษีและประกันสังคม')+tIn('bon','โบนัสและเงินได้อื่นจากงาน','')+tIn('wht','ภาษีที่ถูกหัก ณ ที่จ่าย','ดูได้จากหนังสือรับรอง 50 ทวิ')
+        +(appInc?'<button class="tfill" id="tFill">ใช้ยอดหมวดเงินเดือนและโบนัสในแอป ('+fmt(appInc)+')</button>':''))
+      +tGrp('ครอบครัว','<div class="r"><span class="t"><b>ส่วนตัว</b><small>ทุกคนได้</small></span><span class="fix">฿60,000</span></div>'
+        +tSw('sp','คู่สมรสไม่มีเงินได้','฿60,000')+tCnt('k1','บุตร','฿30,000 ต่อคน',12)+tCnt('k2','บุตรคนที่ 2 ขึ้นไป ที่เกิดตั้งแต่ปี 2561','฿60,000 ต่อคน',12)
+        +tCnt('par','บิดามารดาอายุ 60 ปีขึ้นไป','฿30,000 ต่อคน · เงินได้ไม่เกิน ฿30,000 ต่อปี',4)+tCnt('dis','อุปการะคนพิการหรือทุพพลภาพ','฿60,000 ต่อคน',6))
+      +tGrp('ประกัน',tIn('ss','ประกันสังคม','ตามที่จ่ายจริง สูงสุด ฿10,500')+tIn('life','ประกันชีวิต','สูงสุด ฿100,000')
+        +tIn('hl','ประกันสุขภาพตัวเอง','สูงสุด ฿25,000')+tIn('phl','ประกันสุขภาพบิดามารดา','สูงสุด ฿15,000'),'ประกันชีวิตและประกันสุขภาพตัวเองรวมกันไม่เกิน ฿100,000')
+      +tGrp('กองทุนและการออม',tIn('pvd','กองทุนสำรองเลี้ยงชีพ','ไม่เกิน 15% ของเงินได้')+tIn('rmf','กองทุน RMF','ไม่เกิน 30% ของเงินได้')
+        +tIn('pen','ประกันชีวิตแบบบำนาญ','15% ของเงินได้ สูงสุด ฿200,000')+tIn('nsf','กอช.','สูงสุด ฿30,000')+tIn('esg','กองทุน Thai ESG','30% ของเงินได้ สูงสุด ฿300,000'),
+        'กองทุนสำรองเลี้ยงชีพ RMF ประกันบำนาญ และ กอช. รวมกันไม่เกิน ฿500,000')
+      +tGrp('อื่นๆ',tIn('home','ดอกเบี้ยเงินกู้ซื้อบ้าน','สูงสุด ฿100,000')+tIn('er','Easy E-Receipt / ช้อปลดหย่อน','ตามเงื่อนไขของปีนั้น สูงสุด ฿50,000')
+        +tIn('done','บริจาคการศึกษา กีฬา โรงพยาบาลรัฐ','นับ 2 เท่า ไม่เกิน 10% ของเงินได้หลังลดหย่อน')+tIn('dong','บริจาคทั่วไป','ไม่เกิน 10% ของเงินได้หลังลดหย่อน'));
+    const d=tax[tyKey()]||{};
+    document.querySelectorAll('#tForm [data-t]').forEach(el=>{const v=d[el.dataset.t];if(el.type==='checkbox')el.checked=!!v;else el.value=v?v:''});
+  }
+  updateTax();
+  $('#foot').textContent='';
+}
+function updateTax(){
+  const d=tax[tyKey()]||{},r=taxCalc(d),y=cur.y,due=Math.round((r.tax-r.wht)*100)/100;
+  const st=(l,v)=>'<div><span>'+l+'</span><b class="num">'+v+'</b></div>';
+  $('#tHero').innerHTML='<div class="lab">ภาษีที่ต้องจ่ายทั้งปี '+(y+543)+'</div><div class="bal num">'+fmt(r.tax)+'</div>'
+    +'<p class="tsub">'+(r.inc?'คิดเป็น '+(r.tax/r.inc*100).toFixed(1)+'% ของเงินได้ · ขั้นภาษีสูงสุด '+Math.round(r.top*100)+'%':'กรอกเงินได้ด้านล่างเพื่อเริ่มคำนวณ')+'</p>'
+    +(r.wht&&r.inc?'<div class="tres '+(due>0?'out':'in')+'">'+(due>0?'ต้องจ่ายเพิ่ม '+fmt(due):due<0?'ได้เงินคืน '+fmt(due):'จ่ายครบพอดี')+'</div>':'')
+    +'<div class="hx">'+st('เงินได้รวม',fmt(r.inc))+st('หักค่าใช้จ่าย 50%',fmt(r.exp))+st('ลดหย่อนรวม',fmt(r.ded))+st('เงินได้สุทธิ',fmt(r.net))+'</div>';
+  $('#tTip').textContent=r.top>0?'ตอนนี้อยู่ขั้นภาษี '+Math.round(r.top*100)+'%: ลดหย่อนเพิ่มทุก ฿10,000 ภาษีลดลงประมาณ '+fmt(10000*r.top):r.inc?'เงินได้สุทธิไม่เกิน ฿150,000 ได้รับยกเว้นภาษี':'';
+  /* show the amount actually counted when an entry is over its cap */
+  const counted={ss:r.c.ss,life:r.c.life,hl:r.c.hl,phl:r.c.phl,pvd:r.c.pvd,rmf:r.c.rmf,pen:r.c.pen,nsf:r.c.nsf,esg:r.c.esg,home:r.c.home,er:r.c.er,done:r.c.done,dong:r.c.dong};
+  document.querySelectorAll('#tForm [data-u]').forEach(el=>{const k=el.dataset.u,v=r.n(k);let m='';
+    if(k in counted){const cv=k==='done'?counted[k]/2:counted[k];if(v>0&&cv<v-0.004)m='นับได้ '+fmt(counted[k])+(k==='done'?' (หลังคูณ 2)':'')}
+    if(k==='hl'&&!m&&r.c.life+r.c.hl>100000)m='รวมกับประกันชีวิตนับได้ '+fmt(r.lh);
+    el.textContent=m;el.hidden=!m});
+  document.querySelectorAll('#tForm output[data-o]').forEach(o=>{const k=o.dataset.o,v=r.n(k);o.textContent=v;
+    o.parentNode.querySelector('[data-d="-1"]').disabled=v<=0;const p=o.parentNode.querySelector('[data-d="1"]');p.disabled=v>=+p.dataset.max});
+  const rg=(a,b)=>(a?(a+1).toLocaleString('th-TH'):'0')+(b===Infinity?' ขึ้นไป':' – '+b.toLocaleString('th-TH'));
+  $('#tBr').innerHTML='<div class="brr h"><span>เงินได้สุทธิ (บาท)</span><span>อัตรา</span><span>ภาษี</span></div>'
+    +r.rows.map(o=>'<div class="brr'+(o.part>0&&o.r===r.top&&r.net>0?' on':o.part>0?'':' dim')+'"><span>'+rg(o.from,o.to)+'</span><span>'+(o.r?Math.round(o.r*100)+'%':'ยกเว้น')+'</span><span class="num">'+(o.part>0?fmt(Math.round(o.t*100)/100):'–')+'</span></div>').join('')
+    +'<div class="brr" style="font-weight:600"><span>รวม</span><span></span><span class="num">'+fmt(r.tax)+'</span></div>';
+}
+let tSaveT=0;const tSave=()=>{clearTimeout(tSaveT);tSaveT=setTimeout(saveLocal,300)};
+$('#tView').addEventListener('input',e=>{const el=e.target.closest('[data-t]');if(!el)return;const d=tData(),k=el.dataset.t;
+  const v=el.type==='checkbox'?(el.checked?1:0):parseAmt(el.value);if(v)d[k]=v;else delete d[k];if(!Object.keys(d).length)delete tax[tyKey()];tSave();updateTax()});
+$('#tView').addEventListener('click',e=>{
+  const s=e.target.closest('[data-s]');
+  if(s){const d=tData(),k=s.dataset.s,v=Math.min(12,Math.max(0,(d[k]||0)+(+s.dataset.d)));if(v)d[k]=v;else delete d[k];tSave();updateTax();return}
+  if(e.target.closest('#tFill')){const d=tData(),a=yearTx(cur.y).filter(t=>t.type==='in');const sal=a.filter(t=>t.cat==='salary').reduce((x,t)=>x+t.amt,0),bon=a.filter(t=>t.cat==='bonus').reduce((x,t)=>x+t.amt,0);
+    if(sal)d.sal=sal;if(bon)d.bon=bon;saveLocal();renderTax();toast('ใส่ยอดจากรายการในแอปแล้ว',false);return}
+});
+let tResetArm=false;
+$('#tReset').onclick=()=>{if(!tResetArm){tResetArm=true;$('#tReset').textContent='แตะอีกครั้งเพื่อล้าง';setTimeout(()=>{tResetArm=false;$('#tReset').textContent='ล้างข้อมูลภาษีปีนี้'},4000);return}
+  tResetArm=false;$('#tReset').textContent='ล้างข้อมูลภาษีปีนี้';delete tax[tyKey()];saveLocal();renderTax();toast('ล้างข้อมูลภาษีปี '+(cur.y+543)+' แล้ว',false)};
 /* accounts tab */
 let ak='bank';try{if(localStorage.getItem('budget.akind')==='card')ak='card'}catch(e){}
 const useCol=p=>p>.8?'var(--red)':p>.5?'#FF9500':'var(--green)';
@@ -728,12 +848,13 @@ function render(){
   $('#lView').hidden=!inL||cal;$('#cView').hidden=!cal;
   document.querySelectorAll('#lvSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lv===lv));
   $('#recBanner').hidden=srch;$('#filter').hidden=srch;$('#list').hidden=srch;$('#sres').hidden=!srch;$('#qx').hidden=!q;
-  const inA=mode==='a';$('#aView').hidden=!inA;$('#mbar').hidden=inA;
-  document.querySelector('.hero').hidden=cal||srch||inA;
+  const inA=mode==='a',inT=mode==='t';$('#aView').hidden=!inA;$('#tView').hidden=!inT;$('#mbar').hidden=inA;$('#fab').hidden=inT;
+  document.querySelector('.hero').hidden=cal||srch||inA||inT;
   document.querySelectorAll('#tabbar button').forEach(b=>{if(b.dataset.v===mode)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
-  $('#prev').setAttribute('aria-label',mode==='y'?'ปีก่อนหน้า':'เดือนก่อนหน้า');$('#next').setAttribute('aria-label',mode==='y'?'ปีถัดไป':'เดือนถัดไป');
-  $('#mbar').setAttribute('aria-label',mode==='y'?'เลือกปี':'เลือกเดือน');
+  $('#prev').setAttribute('aria-label',mode==='y'||mode==='t'?'ปีก่อนหน้า':'เดือนก่อนหน้า');$('#next').setAttribute('aria-label',mode==='y'||mode==='t'?'ปีถัดไป':'เดือนถัดไป');
+  $('#mbar').setAttribute('aria-label',mode==='y'||mode==='t'?'เลือกปี':'เลือกเดือน');
   if(inA){$('#heroX').innerHTML='';renderAcc();return}
+  if(inT){$('#heroX').innerHTML='';renderTax();return}
   if(mode==='y'){renderYear();return}
   $('#heroX').innerHTML='';
   const {y,m}=cur;const a=monthTx(y,m);const s=sums(a);
@@ -971,7 +1092,7 @@ $('#eDel').onclick=()=>{
 $('#mgrOpen').onclick=()=>openMgr(false,'out',false);
 $('#mgrFromAdd').onclick=()=>openMgr(true,stype,false);
 $('#filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;document.querySelectorAll('#filter button').forEach(x=>x.setAttribute('aria-pressed',x===b));render()};
-const shift=n=>{ysel=null;const d=mode==='y'?new Date(cur.y+n,cur.m,1):new Date(cur.y,cur.m+n,1);cur={y:d.getFullYear(),m:d.getMonth()};render()};
+const shift=n=>{ysel=null;const d=mode==='y'||mode==='t'?new Date(cur.y+n,cur.m,1):new Date(cur.y,cur.m+n,1);cur={y:d.getFullYear(),m:d.getMonth()};render()};
 $('#tabbar').onclick=e=>{const b=e.target.closest('button');if(b&&b.dataset.v!==mode)setMode(b.dataset.v)};
 const goMonth=e=>{const c=e.target.closest('[data-m],[data-go]');if(!c)return;cur={y:cur.y,m:+(c.dataset.m||c.dataset.go)};setMode('l')};
 const selM=e=>{const c=e.target.closest('[data-m]');if(!c)return;ysel=+c.dataset.m;render()};
@@ -987,7 +1108,7 @@ const showBackup=()=>{let d='';try{d=localStorage.getItem(BK)||''}catch(e){}
   $('#sync').innerHTML='<i class="dot on"></i><span>'+(d?'สำรองล่าสุด '+(+d.slice(8,10))+' '+MS[+d.slice(5,7)-1]:'เก็บในเครื่องนี้')+'</span>'};
 $('#backup').onclick=async()=>{
   const name='budget-backup-'+today()+'.json';
-  const data=JSON.stringify({app:'rairap-raijai',v:1,exported:new Date().toISOString(),tx,budget,cats,rec,acc},null,1);
+  const data=JSON.stringify({app:'rairap-raijai',v:1,exported:new Date().toISOString(),tx,budget,cats,rec,acc,tax},null,1);
   const file=new File([data],name,{type:'application/json'});
   try{
     if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'สำรองข้อมูลรายรับรายจ่าย'})}
@@ -1005,6 +1126,7 @@ $('#restoreFile').onchange=async e=>{
       .map(t=>({id:t.id.slice(0,40),type:t.type,amt:t.amt,cat:String(t.cat||'').slice(0,40),note:String(t.note||'').slice(0,60),date:t.date,ts:+t.ts||0,...(typeof t.rid==='string'?{rid:t.rid.slice(0,40)}:{})}));
     const byId=new Map(tx.map(t=>[t.id,t]));let added=0;ok.forEach(t=>{if(!byId.has(t.id))added++;byId.set(t.id,t)});tx=[...byId.values()];
     cleanRec(d.rec).forEach(r=>{if(!rec.some(x=>x.id===r.id))rec.push(r)});
+    {const ct=cleanTax(d.tax);for(const y of Object.keys(ct))if(!tax[y])tax[y]=ct[y]}
     cleanAcc(d.acc).forEach(a=>{const i=acc.findIndex(x=>x.id===a.id);if(i<0)acc.push(a);else acc[i]=a});
     const cc=cleanCats(d.cats);if(cc)for(const k of ['out','in'])cc[k].forEach(c=>{const i=cats[k].findIndex(x=>x.id===c.id);if(i<0)cats[k].push(c);else cats[k][i]=c});
     if(!budget&&typeof d.budget==='number'&&d.budget>0)budget=d.budget;
